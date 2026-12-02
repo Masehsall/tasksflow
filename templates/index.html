@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>TaskBoard</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <main>
-    <h1>TaskBoard</h1>
+    <header>
+      <h1>TaskBoard</h1>
+      <form method="post" action="{{ url_for('logout') }}" class="logout-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span>Hi, {{ username }}</span>
+        <button type="submit">Log out</button>
+      </form>
+    </header>
     <form id="task-form">
-      <input id="task-input" placeholder="What needs doing?" autocomplete="off">
+      <input id="task-input" placeholder="What needs doing?" autocomplete="off" maxlength="200">
       <button type="submit">Add</button>
     </form>
+    <p id="error" class="error" hidden></p>
     <ul id="task-list"></ul>
   </main>
   <script src="{{ url_for('static', filename='app.js') }}"></script>

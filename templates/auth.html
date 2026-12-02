@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskBoard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>TaskBoard</h1>
+    <h2>{{ "Create account" if mode == "register" else "Log in" }}</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" class="auth-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input name="username" placeholder="Username" required minlength="3" maxlength="32"
+             autocomplete="username" autocapitalize="none" spellcheck="false">
+      <input name="password" type="password" placeholder="Password" required
+             {% if mode == "register" %}minlength="12" maxlength="128" autocomplete="new-password"
+             {% else %}maxlength="128" autocomplete="current-password"{% endif %}>
+      <button type="submit">{{ "Sign up" if mode == "register" else "Log in" }}</button>
+    </form>
+    {% if mode == "register" %}
+      <p>Have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    {% else %}
+      <p>No account? <a href="{{ url_for('register') }}">Sign up</a></p>
+    {% endif %}
+  </main>
+</body>
+</html>
